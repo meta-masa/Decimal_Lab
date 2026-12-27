@@ -8,7 +8,7 @@
 .places br{display:none}
 .places button{display:grid;place-items:center;width:clamp(29px,5vw,60px);font-size:26px}
 .places small{font-size:clamp(9px,1.1vw,13px)}
-.point{flex:none;background:#e12c39;border-radius:50%;width:12px;height:12px;margin:0 2px 5px;box-shadow:0 0 0 2px white;z-index:1}
+.point{flex:none;background:#000;border-radius:50%;width:12px;height:12px;margin:0 2px 5px;box-shadow:0 0 0 2px white;z-index:1}
 .tiles{display:flex;flex-wrap:wrap;gap:5px;margin:9px auto;justify-content:center}
 .tiles b{display:grid;place-items:center;width:57px;height:44px;border:1.5px solid;border-radius:7px;font:bold 17px Arial}
 .t0{background:#cdf6ea;color:#05634f}.t1{background:#e1edff;color:#20549e}.t2{background:#fff0c9;color:#884804}.t3{background:#eee5ff;color:#663ba8}
@@ -60,7 +60,7 @@
 .decimalTrack small{display:block;white-space:nowrap;margin-bottom:8px;font-size:clamp(9px,1.1vw,14px)}
 .decimalTrack button{width:100%;height:66px;font:bold 32px Arial;border-radius:5px;padding:0;cursor:default;opacity:1;color:#192e49}
 .decimalTrack .fillzero{background:#fff3cb;border-color:#e9ad33;cursor:default}
-.decimalTrack i{position:absolute;bottom:6px;background:#ed293e;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px white;transform:translateX(-50%);animation:travel .3s ease-out}
+.decimalTrack i{position:absolute;bottom:6px;background:#000;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px white;transform:translateX(-50%);animation:travel .3s ease-out}
 @keyframes travel{from{left:var(--from)}}
 .moves button:disabled{opacity:.4;cursor:default}
 .moves button:not(:nth-child(2)){background:#ddf8f0;color:#006953}
@@ -173,12 +173,120 @@
 .ruler.finest .tick{width:9.9%}.ruler.finest.reading .tick{cursor:default}
 .level{display:flex;align-items:center;gap:8px;color:#486382;font-size:13px}.level select{background:#edf9f6;color:#066c5e;border-color:#aedfd3;padding:9px}
 @media(max-width:600px){.lessonBar .level{order:4;width:100%}.lessonBar section{order:5}}
-.portalLink{display:block;color:#bfdded;text-decoration:none;margin:0 16px 20px;font-size:14px}.portalLink:hover{text-decoration:underline}aside header{margin-bottom:14px}@media(max-width:1100px){aside header{display:inline-flex;margin:0}.portalLink{display:inline-block;margin:0 10px;vertical-align:middle}}</style>
-<aside><header><svg width="41" height="45" viewBox="0 0 44 46"><path fill="#50e4bf" d="M14 3h16v4h-2v10l13 20q2 6-5 6H8q-7 0-5-6l13-20V7h-2z"/><path fill="#152942" d="M19 7h6v11l5 8q-4 3-9 0l-7 0 5-8z"/><g fill="white"><circle cx="16" cy="34" r="3"/><circle cx="26" cy="31" r="2"/></g></svg>小数ラボ</header><a class="portalLink" href="https://meta-masa.github.io/">← 学習アプリ一覧</a><small>学習メニュー</small><nav></nav></aside><main></main>
+.portalLink{display:block;color:#bfdded;text-decoration:none;margin:0 16px 20px;font-size:14px}.portalLink:hover{text-decoration:underline}aside header{margin-bottom:14px}@media(max-width:1100px){aside header{display:inline-flex;margin:0}.portalLink{display:inline-block;margin:0 10px;vertical-align:middle}}.conceptMenu,.digitPad,.bigTable{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.conceptMenu{justify-content:start;margin:0 0 12px}
+.conceptMenu button{padding:10px 14px}
+.bigTable{align-items:end;flex-wrap:nowrap;max-width:790px;margin:12px auto}
+.bigTable button{flex:1;padding:12px 1px;min-width:0;touch-action:manipulation}
+.bigTable b{display:block;font:bold clamp(35px,5vw,60px) Arial;margin:8px auto}
+.bigTable .point{margin:0 0 25px}
+.bigTable .selectedDigit{background:#d9fbf0;box-shadow:inset 0 0 0 2px #008973}
+.digitPad{max-width:720px;margin:12px auto}
+.digitPad button:not(.link){font:bold 24px Arial;width:54px;height:56px;border-color:#55baa7}
+.placeName,.decimalTrack .placeName{display:block;font:600 clamp(12px,1.3vw,17px)/1.5 sans-serif;color:#304965;white-space:nowrap}
+.placeName em{font:600 .95em Arial;color:#567088}
+.decimalTrack>div{min-width:0;display:grid;grid-template-rows:62px 70px;align-items:center}
+.decimalTrack{min-width:680px;margin:14px 10px}
+.trackScroll{overflow-x:auto;max-width:100%;min-width:0}
+.explain{font-size:18px}.explain strong{color:#007865;font-size:24px}
+.conceptTools{margin:8px 0;padding-top:10px;border-top:1px solid #d7e0ea}
+.readScale{padding:32px 32px 50px;background:white;border-radius:15px;margin:12px 0}
+.trackLine{position:relative;border-bottom:3px solid #465b73;height:45px}
+.trackLine span{position:absolute;transform:translateX(-50%);top:65px;font:bold clamp(11px,2vw,18px) Arial}
+.trackLine span:before{content:'';position:absolute;bottom:calc(100% + 6px);width:2px;height:25px;background:#465b73;left:50%}
+.trackLine .readPin{top:5px}
+.paperRow{position:relative}
+.sheet .separator{position:absolute;z-index:3;bottom:0;transform:translateX(50%);width:clamp(19px,calc(var(--size)*.39),34px);height:clamp(20px,calc(var(--size)*.35),34px);background:none;border:0;padding:0;touch-action:manipulation}
+.separator:after{content:'';display:block;width:8px;height:8px;border:1px solid #93adbf;border-radius:50%;margin:3px auto 0;background:white}
+.separator[aria-pressed=true]:after{background:#000;width:13px;height:13px;border-color:#000}
+.separator.dotError{background:#ffbd90}
+@media(max-width:620px){.bigTable{gap:2px}.placeName{font-size:11px}.bigTable .point{width:7px;height:7px}.digitPad{max-width:310px}.digitPad button:not(.link){width:16%}.pilehead .placeName{font-size:10px}.conceptMenu button{font-size:13px;padding:8px}.readScale{padding-inline:18px}}
+.decimalTrack .placeName{font-size:clamp(12px,1.08vw,16px)}
+.placement .placeName em,.decimalTrack .placeName em{font-size:.86em}
+.pilehead .placeName em{color:inherit}
+@media(max-width:760px){.exercise .pilehead{display:block}.exercise .pilehead .placeName{font-size:11px}.exercise .pilehead .placeName em{font-size:10px}.meaning>div{min-width:0}.meaning .placeName{font-size:10px}.exercise .visual:has(.trackScroll){padding:3px}}
+.rulerBox.moving~.scaleButtons{pointer-events:none}
+.scaleButtons button:disabled{opacity:.55;cursor:default}
+.scaleButtons:not(:empty){margin-bottom:10px}
+.rulerBox+.rangeInfo{min-height:36px;margin:6px 0 10px}
+.rulerBox .ruler{margin-inline:clamp(27px,5vw,60px)}
+.ruler.reading .tick{opacity:1}
+@media(max-width:540px){.rulerBox .ruler{margin-inline:29px}.rulerBox .ruler span{font-size:12px}.scaleButtons button{font-size:13px;padding:10px 6px}}
+.unitArc{position:absolute;bottom:50px;height:19px;border:2px solid #009b81;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.moving .unitArc{visibility:hidden}
+.digitMap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,16px);margin:10px auto}
+.digitColumn{display:flex;flex-direction:column;gap:6px;padding:6px;border:2px solid #dbe5ec;background:white;align-items:stretch;touch-action:manipulation;min-width:0}
+.digitColumn[aria-pressed=true]{border-color:#008c79;background:#ecfff9;box-shadow:0 0 0 2px #ace9df}
+.digitColumn[aria-pressed=false] .mini{opacity:.52}
+.digitFace{position:relative;padding:3px;border-radius:8px;font:bold clamp(30px,4.8vh,48px) Arial}
+.digitFace i{width:11px;height:11px;border-radius:50%;background:black;position:absolute;bottom:3px;right:calc(-13.5px - clamp(3px,.5vw,8px));z-index:2}
+.pileMini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,clamp(24px,4.1vh,42px));gap:4px;align-items:stretch}
+.pileMini small{grid-column:1/-1}
+.mini{display:grid;place-items:center;font:bold clamp(12px,1.35vw,19px) Arial;border:1px solid currentColor;border-radius:6px}
+.digitColumn[aria-pressed=true] .mini{box-shadow:inset 0 0 0 1px currentColor}
+.mapExplain{display:flex;justify-content:center;align-items:center;gap:6px 24px;flex-wrap:wrap;padding:9px;border-radius:10px;font-size:clamp(14px,1.6vw,20px)}
+.mapExplain b{font-size:1.25em}
+.exercise:has(.digitMap) .visual{padding:8px;margin:5px 0}
+.exercise:has(.digitMap) h2{display:none}
+.exercise:has(.digitMap) .question{padding:12px}
+.mapToolbar{gap:4px}
+.penTools{gap:6px}
+.penTools button{display:flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px}
+.penTools [aria-pressed=true]{color:#fff;background:#007c6c;border-color:#007c6c}
+.penTools button:last-child{color:#a34028;border-color:#efc9bb}
+.sheet:has(.cell) .separator{touch-action:manipulation}
+.writing:has(#tool1[aria-pressed=true]) :is(.cell,#paper){cursor:cell}
+.calcResult{font-size:19px;display:flex;align-items:center;justify-content:center;gap:14px;padding-top:14px}
+#calcValue{width:min(78%,560px);height:74px;border:2px solid #0e9983;font:bold clamp(24px,4vw,38px) Arial;text-align:right;padding:10px 18px;background:#fff;cursor:text}
+.exercise .numberPad:has(.remainder){grid-template-columns:repeat(12,minmax(0,1fr))}
+.numberPad .remainder{grid-column:1/-1;font:600 17px sans-serif}
+.moves{gap:clamp(6px,1.4vw,22px);margin:8px auto}
+.moves button:not(:nth-child(2)){display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;padding:12px 24px;min-height:66px;color:white;box-shadow:0 3px 0 #163d5730;touch-action:manipulation}
+.moves button:first-child{background:#305cb3}
+.moves button:last-child{background:#007d69}
+.moves button b{font:bold 24px Arial}
+.moves button:nth-child(2){font-size:14px;color:#415974}
+.decimalTrack .fillzero{animation:showZero 1.15s ease-out forwards}
+@keyframes showZero{0%,45%{background:#ffe48a;border-color:#db9915}100%{background:white;border-color:#dce4ec}}
+@media(max-width:780px){.exercise .numberPad:has(.remainder){grid-template-columns:repeat(6,minmax(0,1fr))}.moves button:not(:nth-child(2)){gap:5px;padding:10px 12px;font-size:15px}.moves button b{font-size:19px}}
+@media(max-width:680px){.pileMini{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:21px;gap:2px}.digitColumn{padding:3px;gap:4px}.digitFace i{right:calc(-10.5px - clamp(3px,.5vw,8px));width:9px;height:9px}.digitColumn .placeName{font-size:11px}.mapToolbar .num{font-size:18px}.moves button:not(:nth-child(2)){flex-direction:column;font-size:14px;padding:7px 14px}.moves button svg{width:20px;height:16px}.penTools button{padding:8px;font-size:14px}}
+@media(max-height:800px){.lessonBar{margin-bottom:5px}.conceptMenu{margin-bottom:4px}.exercise:has(.digitMap) .question{padding:7px}.mapExplain{padding:5px}.digitMap{margin:5px auto}}
+
+.resetLabel{font-size:12px;border-left:1px solid #d3dce6;padding-left:10px;color:#446389}
+#progressDialog{padding:24px;border:0;border-radius:20px;max-width:min(420px,92vw);color:#192e49;box-shadow:0 15px 60px #122e4a33}
+#progressDialog::backdrop{background:#14294380}
+#progressDialog h2{font-size:21px;margin:0}
+#progressDialog .row{justify-content:flex-end}
+#progressDialog .danger{background:#b33228;color:white}
+@media(max-width:540px){.lessonBar .score{font-size:12px;gap:5px}.resetLabel{font-size:11px;padding-left:5px}}
+.portalLink{width:fit-content;background:white;color:#192e49;border:1px solid #d9dfdf;border-radius:25px;font-weight:bold;padding:9px 14px;white-space:nowrap}
+@media(max-width:700px){.portalLink{font-size:12px;padding:7px 10px;margin:0 3px}}
+.digitColumn:disabled{opacity:1;cursor:default;pointer-events:none}
+.digitMap:has(:disabled)+.mapExplain{display:none}
+.digitMap~.rulerBox .ruler,.conceptTools+.rulerBox .ruler{margin:36px 38px 0}
+.readPin .pinValue{position:absolute;left:0;bottom:21px;transform:translateX(-50%);font:bold 16px/1.2 Arial;background:#007962;color:white;border-radius:7px;padding:4px 7px;white-space:nowrap}
+.exercise .moves{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(100%,640px);margin:16px auto;align-items:center;gap:clamp(6px,1.5vw,20px)}
+.exercise .moves button:not(:nth-child(2)){flex-direction:row;gap:16px;padding:14px 24px;min-height:84px;font-size:19px;border-radius:16px}
+.exercise .moves button svg{width:34px;height:26px;flex:none}
+.exercise .moves button:nth-child(2){padding:14px 18px}
+@media(max-width:680px){
+.exercise .moves button:not(:nth-child(2)){padding:10px 4px;gap:5px;min-height:72px;font-size:16px}
+.exercise .moves button svg{width:clamp(16px,5vw,26px);height:20px}
+.exercise .moves button:nth-child(2){padding:12px 5px;font-size:12px}
+}
+.moves button span,.moves button:nth-child(2){white-space:nowrap;line-height:1.35}
+.exercise:has(#paper) .visual{min-height:0;padding:6px;margin-block:6px}
+.calcResult{gap:8px;padding-top:6px}
+.calcResult label{white-space:nowrap}
+#calcValue{height:clamp(48px,7vh,66px);min-width:0;padding:4px 10px}
+.clearCalc{flex:none;width:42px;height:42px;padding:0;font:26px Arial;color:#455d77;border-radius:50%}
+.entryTools .row:empty,.solved .clearCalc{display:none}
+</style>
+<aside><header><svg width="41" height="45" viewBox="0 0 44 46"><path fill="#50e4bf" d="M14 3h16v4h-2v10l13 20q2 6-5 6H8q-7 0-5-6l13-20V7h-2z"/><path fill="#152942" d="M19 7h6v11l5 8q-4 3-9 0l-7 0 5-8z"/><g fill="white"><circle cx="16" cy="34" r="3"/><circle cx="26" cy="31" r="2"/></g></svg>小数ラボ</header><a class="portalLink" href="https://meta-masa.github.io/">← 学習用アプリ一覧</a><small>学習メニュー</small><nav></nav></aside><main></main><dialog id="progressDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">学習状況をリセットしますか？</h2><p id="progressInfo"></p><div class=row><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button class=danger onclick="clearProgress()">リセットする</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),seq=n=>Array.from({length:n},(_,i)=>i),pick=a=>a[Math.floor(Math.random()*a.length)],rnd=n=>1+Math.floor(Math.random()*n),f=x=>+Number(x).toFixed(9),B=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>',row=s=>'<div class="row center">'+s+'</div>'
 const titles=['小数のしくみ','何個分・何倍','10倍・10分の1','大小比較・数直線','小数の計算','小数の筆算','苦手別の練習'],icons=['M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10','M3 20v-6h4v6zM10 20V9h4v11zM17 20V3h4v17z','M2 8h19l-5-5M22 16H3l5 5','M2 12h20M4 7v10M12 9v6M20 7v10','M4 2h16v20H4zM7 6h10M8 11h1m5 0h1M8 16h1m5 0h1','M3 21l5-1L22 6l-4-4L4 16zM14 6l4 4','M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12L22 2']
-const modes=['作ってみよう|読み取ろう|位取り表|数字の意味|自由に分解','ミックス|何個分？|何倍？|集めると？|倍にすると？|もとの数|発展','ミックス|10倍|100倍|1000倍|10分の1|100分の1|1000分の1|倍率を逆算|組み合わせ','大小比較|整数と小数|小さい順|大きい順|目盛りを読む|位置を指定|同じ大きさ|ひっかけ','ミックス|小数＋小数|小数−小数|整数＋小数|整数−小数|小数×整数|小数÷整数|整数÷整数|小数×小数|小数÷小数|余りのあるわり算','自分の式','小数点をそろえる|0を補う|0を消しすぎない|繰り上がり|繰り下がり|10倍と10分の1|0.1の何個分|0.01の何個分|桁数と大小'].map(x=>x.split('|'))
+const modes=['作ってみよう|読み取ろう|位取り表||自由に分解','ミックス|何個分？|何倍？|集めると？|倍にすると？|もとの数|発展','ミックス|10倍|100倍|1000倍|10分の1|100分の1|1000分の1|倍率を逆算|組み合わせ','大小比較|整数と小数|小さい順|大きい順|目盛りを読む|位置を指定|同じ大きさ|ひっかけ','ミックス|小数＋小数|小数−小数|整数＋小数|整数−小数|小数×整数|小数÷整数|整数÷整数|小数×小数|小数÷小数|余りのあるわり算','自分の式','小数点をそろえる|0を補う|0を消しすぎない|繰り上がり|繰り下がり|10倍と10分の1|0.1の何個分|0.01の何個分|桁数と大小'].map(x=>x.split('|'))
 let page=1,m=0,u=0,i=0,q,v='',done=false,tab=0,score=0,attempt=0,historyLog=[],formula='3.2 + 0.85',focusCell,inkTimer
 function safeText(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 try{
@@ -189,16 +297,27 @@ try{
 }catch{}
 let limit=3,selectedMode=0,bag=[],customFormula='3.2 + 0.85'
 try{let saved=Number(localStorage.decimalLimit);if([1,2,3].includes(saved))limit=saved}catch{}
+let commonLimit=limit
+modes[0].push('位置を指定','数直線を読み取る','小数点を動かす')
+modes[0][4]='ブロックを分ける・まとめる';modes[0][1]='ブロックを読む'
+titles[3]='大小比較'
+const ops=[['たし算',1,3],['ひき算',2,4],['かけ算',5,8],['わり算',6,7,9,10]]
+function calcMenu(){
+ let category=ops.findIndex(([, ...ks],j)=>ks.includes(selectedMode)||selectedMode===-2-j)
+ return '<div class="conceptMenu">'+ops.map(([name],j)=>B(name,'start(4,'+(-2-j)+')',category===j?'on':'')).join('')+B('四則ランダム','start(4,-1)',category<0?'on':'')+'</div>'
+}
 modes[5].push('たし算','ひき算','かけ算','わり算')
 function available(k){
+ if(page==3&&[4,5].includes(k))return false
  if(limit>1)return true
  return !(page==3&&k==7||page==6&&[2,7,8].includes(k))
 }
 function candidates(){
+ if(page==4&&selectedMode<=-2)return ops[-selectedMode-2].slice(1)
  return seq(modes[page].length).filter(k=>available(k)&&modes[page][k]!='ミックス'&&!(page==0&&k==4||page==5&&k==0||page==1&&u&&k==6))
 }
 function drawMode(){
- if(selectedMode!=-1)return selectedMode
+ if(selectedMode>=0)return selectedMode
  if(!bag.length){
  bag=candidates()
  for(let j=bag.length-1;j>0;j--){let r=rnd(j+1)-1;[bag[j],bag[r]]=[bag[r],bag[j]]}
@@ -207,21 +326,29 @@ function drawMode(){
  return bag.pop()
 }
 function setLimit(n){
- limit=n
+ limit=commonLimit=n
  try{localStorage.decimalLimit=n}catch{}
  start(page,selectedMode,u)
 }
-function start(p=page,k=0,b=0){
+function start(p=page,k=p==0?2:p==4?-2:0,b=0){
+ limit=p===0?3:commonLimit
+ if(p==0&&(k<0||k===3))k=2
+ if(p==4&&k===0)k=-1
  page=p;selectedMode=available(k)?k:-1
  u=b&&b>=10**-limit&&k!=6?b:0
  bag=[];i=0;next(0)
 }
 function selectMode(){
- let options=[-1,...seq(modes[page].length)].map(k=>'<option value="'+k+'" '+(k==selectedMode?'selected ':'')+(available(k)?'':'disabled')+'>'+(k==-1?'ランダム出題':modes[page][k]+(available(k)?'':'（第2位から）'))+'</option>').join('')
+ if(page==0)return conceptMenu()
+ if(page==4){
+ let j=ops.findIndex(([, ...ks],n)=>ks.includes(selectedMode)||selectedMode===-2-n)
+ return calcMenu()+(j<0?'':'<select aria-label="計算の種類" onchange="start(4,+this.value)">'+[-2-j,...ops[j].slice(1)].map(k=>'<option value="'+k+'" '+(selectedMode==k?'selected':'')+'>'+(k<0?ops[j][0]+'のミックス':modes[4][k])+'</option>').join('')+'</select>')
+ }
+ let options=[-1,...seq(modes[page].length)].filter(k=>page!=3||![4,5].includes(k)).map(k=>'<option value="'+k+'" '+(k==selectedMode?'selected ':'')+(available(k)?'':'disabled')+'>'+(k==-1?'ランダム出題':modes[page][k]+(available(k)?'':'（第2位から）'))+'</option>').join('')
  return '<select aria-label="問題の種類" onchange="start(page,+this.value,u)">'+options+'</select>'
 }
-function levelMenu(){
- return '<label class=level>全体設定 <select aria-label="全メニューの小数の位" onchange="setLimit(+this.value)">'+[1,2,3].map(n=>'<option value="'+n+'" '+(limit==n?'selected':'')+'>小数第'+n+'位まで（'+10**-n+'）</option>').join('')+'</select></label>'
+function levelMenu(){if(page==0)return ''
+ return '<label class=level>全体設定 <select aria-label="全メニューの小数の位" onchange="setLimit(+this.value)">'+[1,2,3].map(n=>'<option value="'+n+'" '+(limit==n?'selected':'')+'>小数第'+jp[n]+'位まで（'+10**-n+'）</option>').join('')+'</select></label>'
 }
 function paperProblem(){
  if(!m){
@@ -272,6 +399,9 @@ if(page==6&&m==3){x=f(c+.8);y=f(rnd(7)/10+.2)}
 let answer=f(op=='＋'?x+y:op=='−'?x-y:op=='×'?x*y:x/y)
 return {text:x+' '+op+' '+y+' ＝ ？'+(t==10?'（商は整数まで）':''),answer:t==10?c+'あまり'+f(x-c*d):answer,rem:t==10,hint:t<5?'小数点をそろえて、右の位から計算しよう。':t==10?'わられる数から、商とわる数の積をひこう。':t==5||t==8?'整数としてかけ、2つの数の小数の桁数の合計だけ小数点を左へ。':'わる数 × 商 が、わられる数になるよ。'}}
 function make(){
+if(page===0&&[5,6].includes(m))return compare(m===6?4:5)
+if(page===0&&m===7)return {kind:'shift',text:'小数点を動かす',pos:0,a:3.245}
+
 if(page==1)return multi(m,u)
 if(page==2)return shift(m)
 if(page==3)return compare(m)
@@ -282,33 +412,136 @@ if(m<2){formula=rnd(9)+(m||limit==1?'':'.'+rnd(9))+' + 0.'+'0'.repeat(limit-1)+r
 if(m==2){let a=rnd(9),x=limit==2?'0.'+a:'0.0'+a;return {text:x+'0 を短く書こう',answer:x,exact:true,hint:'消せるのは小数部分の末尾の0だけ。'}}
 return m<5?calc(m==3?1:4):m==5?shift(pick([1,4])):m<8?multi(1,m==6?.1:.01):compare(7)}
 let digits=[rnd(4),...seq(limit).map(()=>rnd(9))],a=+digits.join('')/10**limit,j=rnd(limit)
-if(limit==3&&m==3&&i==0&&selectedMode!=-1){digits=[1,8,8,9];a=1.889;j=2}
-return {kind:'blocks',index:j,digits,counts:m==1?digits.slice():digits.map(()=>0),slots:[],text:[a+' を作ろう','ブロックはいくつを表す？',a+' を位取り表に入れよう',a+' の小数第'+j+'位の '+digits[j]+' が表す大きさは？','ブロックを自由に動かそう'][m],answer:m==3?digits[j]/10**j:a,hint:m==3?units[j]+' を '+digits[j]+' 回たした数を答えよう。':'右に1つ進むと、1個の大きさが10分の1になるよ。'}}
+if(m==2||m==4)return {kind:'blocks',index:1,sel:null,digits:[1,2,3,4],counts:[1,2,3,4],slots:[],text:modes[0][m],view:0}
+return {kind:'blocks',index:j,digits,counts:m==1?digits.slice():digits.map(()=>0),slots:[],text:[a+' を作ろう','ブロックはいくつを表す？',a+' を位取り表に入れよう',a+' の小数第'+jp[j]+'位の '+digits[j]+' が表す大きさは？','ブロックを自由に動かそう'][m],answer:m==3?digits[j]/10**j:a,hint:m==3?units[j]+' を '+digits[j]+' 回たした数を答えよう。':'右に1つ進むと、1個の大きさが10分の1になるよ。'}}
 function cube(x,y,c,s=1){let [a,b,d]=[['#5de4c3','#22b99c','#078e80'],['#9bbeff','#6598ed','#436fc4'],['#ffda81','#ffb842','#df942d'],['#ceafff','#a17ce3','#815bc5']][c];return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#fff" stroke-width="1"><path d="M0 8 18 0 36 8 18 17Z" fill="${a}"/><path d="M0 8 18 17V39L0 30Z" fill="${b}"/><path d="M36 8 18 17V39L36 30Z" fill="${d}"/></g>`}
 function svg(content,h=200){return '<svg viewBox="0 0 460 '+h+'" fill="#37506a" font-size="15" text-anchor="middle">'+content+'</svg>'}
 function diagram(){
-let {a,n,z,t}=q,unit=t==5&&!done?'？':a,group=n>100?100:n>20?10:1,parts=[Math.floor(n/group),n%group].filter(Boolean)
-if(n>100&&n%100>=10)parts=[Math.floor(n/100),Math.floor(n%100/10),n%10];if(group==1&&n>10)parts=[10,n-10]
-let label=t<=2&&!done?'全体で '+z:'1個分 ＝ '+unit
-if(tab){let count=n<=15?n:10,end=t==5||t<=2||done?z:'？'
-return svg(seq(count).map(j=>{let w=400/count,x=30+w*j;return '<path d="M'+x+' 100q'+w/2+' -52 '+w+' 0" fill="none" stroke="#0cb394" stroke-width="2"/>'}).join('')+'<path d="M30 110H430" stroke="#486382" stroke-width="2"/>'+seq(count+1).map(j=>{let x=30+400*j/count;return `<path d="M${x} 102v16" stroke="#486382"/><text x="${x}" y="142">${j==0?0:j==count?end:count<=8&&unit!='？'?f(z*j/count):''}</text>`}).join('')+'<text x="230" y="42">'+(n>15?'1区間は全体の10分の1':label)+'</text>',170)}
+let {a,n,z,t}=q
+if(tab){
+ let label=t===5?'全体 '+z+' を '+n+' 等分したときの1個分を考えよう。':t<=2?'全体 '+z+' に '+a+' がいくつ入るかな？':a+' を '+n+' 個集めた位置が緑の印だよ。'
+ return '<p>'+label+'</p>'+positionBoard()
+}
 q.counts??=[Math.floor(n/100),Math.floor(n/10)%10,n%10]
 return towers()}
+const jp=['〇','一','二','三','四','五','六']
+function placeName(e){return e<0?'小数第'+jp[-e]+'位':['一','十','百','千','一万','十万','百万'][e]+'の位'}
+function placeLabel(e){return '<span class="placeName">'+placeName(e)+'<br><em>（'+f(10**e)+'）</em></span>'}
+function explore(){return page===0&&[2,4,7].includes(m)}
+function conceptMenu(){
+ return '<div class="conceptMenu">'+[2,4,6,5,7,0,1].map(k=>B(modes[0][k],'start(0,'+k+')',m==k?'on':'')).join('')+'</div>'
+}
+function editDigit(j){
+ if(q.view)return
+ q.index=j;refresh()
+}
+function exampleDigits(){
+ q.digits=[rnd(9),...seq(3).map(()=>rnd(10)-1)]
+ q.counts=q.digits.slice();refresh()
+}
+function digitTable(){
+ let j=q.index,n=q.digits[j],unit=units[j]
+ const columns=q.digits.map((x,k)=>{
+ let blocks=seq(x).map(()=>'<span class="mini t'+k+'">'+units[k]+'</span>').join('')
+ return `<button class="digitColumn" ${q.view?'disabled':'aria-pressed="'+(j===k)+'" onclick="editDigit('+k+')"'}>
+ ${placeLabel(-k)}<strong class="digitFace t${k}">${x}${k==0?'<i aria-label="小数点"></i>':''}</strong>
+ ${q.view?'':`<span class="pileMini">${blocks||'<small>0個</small>'}</span>`}
+ </button>`
+ }).join('')
+ return `<div class="between mapToolbar"><span class="num">${totalBlocks()}</span>
+ <div class=tabs>${['ブロック','数直線'].map((t,k)=>B(t,'changeView('+k+')',(q.view||0)==k?'on':'')).join('')}</div>
+ ${B('別の数で試す','exampleDigits()','link')}</div>
+ <div class="digitMap">${columns}</div>
+ <div class="mapExplain t${j}" aria-live="polite"><strong>${j?unit+' の位 ＝ '+placeName(-j):'一の位'}</strong><span>${unit} が ${n} 個で <b>${f(n*unit)}</b></span></div>
+ ${q.view?positionBoard():''}`
+}
+function changeView(k){q.view=k;q.sel=null;refresh()}
+function conceptView(){
+ let sum=totalBlocks()
+ let panel='<div class="between conceptTools"><b>いまの数　<span class=num>'+sum+'</span></b><div class=tabs>'+['ブロック','数直線'].map((t,k)=>B(t,'changeView('+k+')',(q.view||0)==k?'on':'')).join('')+'</div></div>'
+ if(!q.view)return panel+towers()
+ return panel+positionBoard()
+}
 function line(){return positionBoard()}
-function readingPin(lo,depth){
- let at=f((q.answer-lo)*100*10**depth)
- return at>=0&&at<=100?'<i class="readPin" role="img" aria-label="読み取る印" style="left:'+at+'%"></i>':''
+function scaleConfig(){
+ const task=q.kind==='line',multi=q.kind==='multi',placing=task&&m===5,reading=task&&!placing
+ const mark=placing?null:task?q.answer:multi?q.z:totalBlocks()
+ let width=task?1:multi?1:10
+ while(!task&&width<mark)width*=10
+ const max=task?2:Math.round(Math.log10(width))+2
+ const origin=task?Math.floor(q.base/10):0
+ const key=[q.kind,mark,width].join('/')
+ if(q.scaleKey!==key){
+  if(q.scaleKey!==undefined){q.windows=[];q.interval=null}
+  q.scaleKey=key
+ }
+ q.windows??=[]
+ const depth=q.windows.length,lo=q.windows.at(-1)??origin
+ const stepAt=d=>f(width/10**(d+1))
+ return {task,placing,reading,multi,mark,origin,width,max,depth,lo,stepAt}
+}
+function pinLabel(value){return page===0&&(m===2||m===4)?'<b class="pinValue">'+value+'</b>':''}
+function pinAt(mark,lo,step){
+ if(mark==null)return ''
+ let at=f((mark-lo)*10/step)
+ return at>=0&&at<=100?'<i class="readPin" role="img" aria-label="数の位置" style="left:'+at+'%">'+pinLabel(mark)+'</i>':''
 }
 function chooseMark(depth,index,gap){
- if(done||depth!==q.windows.length||m==4&&!gap||gap&&depth>=limit-1)return
- q.windows=(q.windows||[]).slice(0,depth)
- let lo=q.windows.at(-1)??Math.floor(q.base/10),step=10**(-depth-1)
- let x=f(lo+step*index)
+ const s=scaleConfig()
+ if((done&&s.task)||depth!==s.depth||(!gap&&!s.placing)||(gap&&depth>=s.max))return
+ let step=s.stepAt(depth),x=f(s.lo+step*index)
  q.interval=gap?[x,f(x+step)]:null
- if(m==5)v=gap?'':String(x)
- $('#msg').textContent='';refresh()
+ if(s.placing)v=gap?'':String(x)
+ if(s.task)$('#msg').textContent=''
+ refresh()
 }
-function glideScale(reverse,lo,index,depth){
+function changeScale(reverse){
+ const s=scaleConfig()
+ if((done&&s.task)||$('.rulerBox')?.classList?.contains('moving'))return
+ if(reverse?!s.depth:(!q.interval||s.depth>=s.max))return
+ let depth=s.depth-(reverse?1:0),step=s.stepAt(depth)
+ let x=reverse?q.windows.pop():q.interval[0],lo=q.windows.at(-1)??s.origin
+ if(reverse)q.interval=[x,f(x+step)]
+ else{q.windows.push(x);q.interval=null}
+ if(s.placing)v=''
+ if(s.task)$('#msg').textContent=''
+ refresh()
+ glideScale(reverse,lo,Math.round((x-lo)/step),depth,s)
+}
+function enlarge(){changeScale(false)}
+function shrink(){changeScale(true)}
+function unitArcs(s,step){
+ if(!s.multi||q.t===5&&!done)return ''
+ const group=1
+ if(q.a<step*.45)return ''
+ const size=f(q.a*group),end=f(s.lo+step*10),first=Math.max(0,Math.ceil(f(s.lo/size)))
+ let arcs=''
+ for(let i=first;i*group<q.n&&f(i*size)<end;i++){
+  const right=f(Math.min(q.z,(i+1)*size))
+  if(right>end)break
+  const x=f((i*size-s.lo)*10/step),w=f((right-i*size)*10/step)
+  arcs+='<i class="unitArc" style="left:'+x+'%;width:'+w+'%"></i>'
+ }
+ return arcs
+}
+function positionBoard(){
+ const s=scaleConfig(),{mark,placing,reading,depth,lo,max}=s
+ const step=s.stepAt(depth),at=i=>f(lo+i*step),locked=done&&s.task
+ const ticks=seq(11).map(i=>{
+ const pin=placing&&v!==''&&Number(v)===at(i)
+ let item=`<button class="tick ${pin?'pin':''}" style="left:${i*10}%" aria-label="${reading?'目盛り '+i:'目盛り '+at(i)}" onclick="chooseMark(${depth},${i},false)" ${locked||!placing?'disabled':''}>${i%5===0&&!(reading&&i===5)?'<span>'+at(i)+'</span>':''}</button>`
+ if(i===10||depth===max)return item
+ return item+`<button class="gap ${q.interval?.[0]===at(i)?'selected':''}" style="left:${i*10}%" aria-label="${at(i)} 〜 ${at(i+1)} の間" onclick="chooseMark(${depth},${i},true)" ${locked?'disabled':''}></button>`
+ }).join('')
+ const marker=pinAt(mark,lo,step)
+ let caption=q.interval?'選んだ区間　'+q.interval.join(' 〜 '):''
+ if(!caption&&placing)caption=v!==''?'選んだ位置　'+v:depth===max?'答えの目盛りを選ぼう。':'目盛りか、拡大したい区間をタップしよう。'
+ if(!caption&&!placing)caption=!marker?'この区間に印はないよ。縮小して別の区間を選ぼう。':depth===max?'左端から目盛りを数えよう。':'目盛りの間をタップして、拡大する区間を選ぼう。'
+ if(locked&&reading)caption='印の位置は '+q.answer
+ let controls=locked?'':(depth?B('− 縮小する','shrink()','zoomOut'):'')+(depth<max?'<button class="on" onclick="enlarge()" '+(q.interval?'':'disabled')+'>＋ この区間を10倍に拡大</button>':'')
+ return `<div class="rulerBox ${depth?'zoomed':''}"><div class=between><b>${depth?10**depth+'倍に拡大':'全体'}　${lo} 〜 ${at(10)}</b><small>拡大 ${depth} / ${max}　　1目盛り ＝ ${step}</small></div><div class="ruler ${depth===max?'finest':''} ${placing?'':'reading'}">${ticks}${unitArcs(s,step)}${marker}</div></div><div class="row center rangeInfo" aria-live="polite">${caption}</div><div class="row center scaleButtons">${controls}</div>`
+}
+function glideScale(reverse,lo,index,depth,s){
  const axis=$('.ruler')
  if(!axis?.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const opts={duration:840,easing:'cubic-bezier(.42,0,.2,1)',direction:reverse?'reverse':'normal',fill:'both'}
@@ -327,69 +560,30 @@ function glideScale(reverse,lo,index,depth){
  }
  const band=layer('band',null)
  const motion=band.animate([{left:index*10+'%',width:'10%',opacity:1},{left:'0%',width:'100%',opacity:0}],opts)
- if(m==4){
- let from=f((q.answer-lo)*100*10**depth),to=f((from-10*index)*10)
- layer('readPin',null).animate([{left:from+'%'},{left:to+'%'}],opts)
+ if(s.mark!=null){
+ let from=f((s.mark-lo)*10/s.stepAt(depth)),to=f((from-10*index)*10)
+ const pin=layer('readPin',null)
+ pin.innerHTML=pinLabel(s.mark)
+ pin.animate([{left:from+'%'},{left:to+'%'}],opts)
  }
  for(let i=0;i<=10;i++){
  let edge=i===index||i===index+1
- let coarse=layer('tick',i%5===0&&!(m==4&&i==5)?f(lo+i*10**(-depth-1)):null)
+ let coarse=layer('tick',i%5===0&&!(s.reading&&i==5)?f(lo+i*s.stepAt(depth)):null)
  coarse.animate([{left:i*10+'%',opacity:1},{left:(i-index)*100+'%',opacity:edge?1:0}],opts)
  if(i===0||i===10||i===5){
  let label=coarse.querySelector('span')
  if(edge&&label)label.animate([{opacity:1},{opacity:0,offset:.25},{opacity:0}],opts)
  }
- let detail=layer('tick detail',i%5===0&&(m!=4||i!=5)?f(lo+(10*index+i)*10**(-depth-2)):null)
+ let detail=layer('tick detail',i%5===0&&(!s.reading||i!=5)?f(lo+(10*index+i)*s.stepAt(depth+1)):null)
  detail.animate([{left:(index*10+i)+'%'},{left:i*10+'%'}],opts)
  detail.animate([{opacity:0,transform:'translateX(-50%) scaleY(.18)'},{opacity:0,offset:.18},{opacity:1,transform:'translateX(-50%) scaleY(1)',offset:.84},{opacity:1,transform:'translateX(-50%) scaleY(1)'}],opts)
  }
  motion.finished.then(()=>{transit.remove();box.classList.remove('moving')},()=>{})
 }
-function enlarge(){
- if(done||q.windows.length>=limit-1||!q.interval||$('.rulerBox')?.classList?.contains('moving'))return
- q.windows??=[]
- let depth=q.windows.length,lo=q.windows.at(-1)??Math.floor(q.base/10)
- let index=Math.round((q.interval[0]-lo)*10**(depth+1))
- q.windows.push(q.interval[0]);q.interval=null;if(m==5)v=''
- $('#msg').textContent='';refresh()
- glideScale(false,lo,index,depth)
-}
-function shrink(){
- if(done||!q.windows?.length||$('.rulerBox')?.classList?.contains('moving'))return
- let x=q.windows.pop(),depth=q.windows.length,lo=q.windows.at(-1)??Math.floor(q.base/10)
- q.interval=[x,f(x+10**(-depth-1))];if(m==5)v=''
- $('#msg').textContent='';refresh()
- glideScale(true,lo,Math.round((x-lo)*10**(depth+1)),depth)
-}
-function positionBoard(){
- let windows=q.windows||[],depth=windows.length
- let output=((lo,d)=>{
- let step=f(10**(-d-1)),num=i=>f(lo+i*step),selected=windows[d]??q.interval?.[0]
- let ticks=seq(11).map(i=>{
- let pin=m==5&&d===depth&&v!==''&&Number(v)===num(i)
- let tick=`<button class="tick ${pin?'pin':''}" style="left:${i*10}%" aria-label="${m==4?'目盛り '+i:'目盛り '+num(i)}" onclick="chooseMark(${d},${i},false)" ${done||m==4?'disabled':''}>${i%5===0&&!(m==4&&i==5)?'<span>'+num(i)+'</span>':''}</button>`
- if(i===10||d===limit-1)return tick
- return tick+`<button class="gap ${selected===num(i)?'selected':''}" style="left:${i*10}%" aria-label="${num(i)} 〜 ${num(i+1)} の間" onclick="chooseMark(${d},${i},true)" ${done?'disabled':''}></button>`
- }).join('')
- return `<div class="rulerBox ${d?'zoomed':''}"><div class=between><b>${d?10**d+'倍に拡大　'+num(0)+' 〜 '+num(10):'全体'}</b><small> ${limit>1?'拡大 '+d+' / '+(limit-1)+'　　':''}1目盛り ＝ ${step}</small></div><div class="ruler ${d==limit-1?'finest':''} ${m==4?'reading':''}">${ticks}${m==4?readingPin(lo,d):''}</div></div>`
- })(windows.at(-1)??Math.floor(q.base/10),depth)
- if(m==4){
- let visible=!!readingPin(windows.at(-1)??Math.floor(q.base/10),depth)
- let exactTick=Number.isInteger(f(q.answer*10**(depth+1)))
- let caption=!visible?'この区間に印はないよ。ひとつ戻って選び直そう。':q.interval?'選んだ区間　'+q.interval.join(' 〜 '):exactTick?'左端から目盛りを数えよう。':'緑の印がある区間をタップしよう。'
- return output+scaleTools(done?'印の位置は '+q.answer:caption,depth)
- }
- let info=q.interval?q.interval.join(' 〜 '):v
- return output+scaleTools(info!==''?'選んだ位置 <b class=num>'+info+'</b>':depth===limit-1?10**-limit+'ずつの目盛りから答えを選ぼう。':'目盛りを選ぶか、目盛りの間を選んで拡大しよう。',depth)
-}
-function scaleTools(text,depth){
- return '<div class="row center rangeInfo" aria-live="polite">'+text+
- (q.interval&&!done&&depth<limit-1?B('この区間を10倍に拡大','enlarge()','on'):'')+(depth&&!done?B('ひとつ戻る','shrink()','link'):'')+'</div>'
-}
 const units=['1','0.1','0.01','0.001']
 function totalBlocks(){return q.counts.reduce((a,b,j)=>a+b*[1000,100,10,1][j],0)/1000}
 function editPile(action,j,k){
- if(done||page==0&&m==1)return
+ if(done||page==0&&[1,2].includes(m))return
  let c=q.counts,s=q.chosen??=[],p=q.place,n=s.length
  q.undo??=[]
  if(action=='pick'){
@@ -420,7 +614,7 @@ function editPile(action,j,k){
 }
 function towers(){
  let multi=q.kind=='multi',units=multi?[100,10,1].map(g=>q.t==5&&!done?'？':f(q.a*g)):['1','0.1','0.01','0.001']
- let read=!multi&&m==1,p=q.place,s=q.chosen||[],n=s.length
+ let read=!multi&&[1,2].includes(m),p=q.place,s=q.chosen||[],n=s.length
  let board='<div style="grid-template-columns:repeat('+q.counts.length+',minmax(0,1fr))" class="piles '+(multi?'multi':'')+'">'+q.counts.map((c,j)=>{
  let groups=Math.ceil(c/10),active=j==p?s:[]
 
@@ -431,42 +625,39 @@ function towers(){
  return `<button class="piece t${j}" aria-pressed="${yes}" aria-label="${units[j]} の ${k+1} 個目" ${read||done?'disabled':''} onclick="editPile('pick',${j},${k})">${units[j]}</button>`
  }).join('')+'</div>'
  }).join('')
- return `<div class=lane><div class="pilehead t${j}"><strong>${multi?[100,10,1][j]+'個分':units[j]}</strong><span>${c}${multi?"枚":"個"}</span></div><div class=well><div class=columns>${cols}</div></div>${groups>3?'<small>横にスクロール</small>':''}${read||multi?'':B('＋ '+units[j],"editPile('add',"+j+")",'addTile t'+j)} </div>`
+ return `<div class=lane><div class="pilehead t${j}"><strong>${multi?[100,10,1][j]+'個分':placeLabel(-j)}</strong><span>${c}${multi?"枚":"個"}</span></div><div class=well><div class=columns>${cols}</div></div>${groups>3?'<small>横にスクロール</small>':''}${read||multi?'':B('＋ '+units[j],"editPile('add',"+j+")",'addTile t'+j)} </div>`
  }).join('')+'</div>'
  if(read||done)return (done&&!multi&&!read?'<div class=liveTotal>作った数　<strong>'+totalBlocks()+'</strong></div>':'')+board
  let btn=(label,act,ok)=>`<button onclick="editPile('${act}')" ${ok?'':'disabled'}>${label}</button>`
- return (multi?'':'<div class=liveTotal>いまの数　<strong>'+totalBlocks()+'</strong></div>')+board+'<div class="between pickbar"><span aria-live="polite">'+(n?units[p]+' を '+n+'個選択中':'積んだブロックをタップして選ぼう')+'</span>'+B('↶ もどす',"editPile('undo')",'link')+'</div>'+row(btn('分ける','split',n==1&&p<q.counts.length-1)+btn('10個選ぶ','ten',n&&p>0&&q.counts[p]>=10)+btn('まとめる','join',n==10&&p>0)+(multi?'':btn('取り除く','remove',n))+btn('選択解除','clear',n))
+ return (multi||m==4?'':'<div class=liveTotal>いまの数　<strong>'+totalBlocks()+'</strong></div>')+board+'<div class="between pickbar"><span aria-live="polite">'+(n?units[p]+' を '+n+'個選択中':'積んだブロックをタップして選ぼう')+'</span>'+B('↶ もどす',"editPile('undo')",'link')+'</div>'+row(btn('分ける','split',n==1&&p<q.counts.length-1)+btn('10個選ぶ','ten',n&&p>0&&q.counts[p]>=10)+btn('まとめる','join',n==10&&p>0)+(multi?'':btn('取り除く','remove',n))+btn('選択解除','clear',n))
 }
 function block(){
-if(m==3)return meaning()
-if(m==2)return '<div class="places">'+seq(limit+1).map(j=>(j==1?'<span class=point aria-label=小数点></span>':'')+`<div><small>${10**-j}</small><br><button ondragover="event.preventDefault()" ondrop="put(${j})" onclick="put(${j})">${q.slots[j]??' '}</button></div>`).join('')+'</div>'+row(seq(10).map(j=>`<button draggable="true" ondragstart="q.sel=${j}" onclick="q.sel=${j};refresh()" class="${q.sel==j?'on':''}">${j}</button>`).join(''))+'<p>数字をドラッグ、または数字とマスを順にタップ</p>'
+if(m==2)return digitTable()
+if(m==4)return conceptView()
 return towers()}
-function put(j){if(q.sel!=null&&!done){$('#msg').innerHTML='';q.slots[j]=q.sel;refresh()}}
-function meaning(){
- let j=q.index,d=q.digits[j],u=units[j]
- return '<div class=meaning>'+q.digits.map((x,k)=>(k==1?'<span class=point></span>':'')+'<div class="'+(j==k?'lit':'')+'"><small>'+(k?'小数第'+k+'位':'一の位')+'</small><b>'+x+'</b><strong>'+units[k]+'</strong></div>').join('')+'</div><p>小数第'+j+'位の <b class=num>'+d+'</b> は、'+u+' が '+d+' 個分。</p><div class=tiles>'+seq(d).map(()=>'<b class=t'+j+'>'+u+'</b>').join('')+'</div>'
-}
-function digitState(){
- let digits=String(q.a).replace('.',''),one=3+q.pos
+function digitState(pos=q.pos){
+ let digits=String(q.a).replace('.',''),one=3+pos
  return seq(7).map(j=>({digit:digits[j-4+String(Math.floor(q.a)).length],need:j<4-String(Math.floor(q.a)).length&&j>=one||j>=4-String(Math.floor(q.a)).length+digits.length&&j<=one,exp:one-j}))
 }
 function places(){
- let cells=digitState()
+ let cells=digitState(),prior=digitState(q.prev??q.pos)
  let pos=q.pos,now=f(q.a*10**pos)
  let slots=cells.map(({digit,need,exp},j)=>{
- let title=exp < -limit?'': ['一','十','百','千','万','十万','百万'][exp]||['','1/10','1/100','1/千','1/万','1/10万','1/百万'][-exp]
- return '<div><small>'+title+'</small><button '+(digit=='0'&&exp>0&&Number(String(q.a).replace('.','').slice(0,j-2))==0?'style="color:#aab7c6" ':'')+(need?'class="fillzero" disabled':'disabled')+'>'+(digit??(need?'0':''))+'</button></div>'
+ return '<div>'+placeLabel(exp)+'<button '+(digit=='0'&&exp>0&&Number(String(q.a).replace('.','').slice(0,j-2))==0?'style="color:#aab7c6" ':'')+(need&&!prior[j].need?'class="fillzero" disabled':'disabled')+'>'+(digit??(need?'0':''))+'</button></div>'
  }).join('')
- return '<div class=decimalTrack>'+slots+'<i aria-label="小数点" style="left:'+((4+pos)*100/7)+'%;--from:'+((4+(q.prev??pos))*100/7)+'%"></i></div>'+
- '<div class="row center moves">'+[-1,0,1].map(d=>'<button onclick="slide('+d+')" '+(done||d&&!canMove(pos+d)?'disabled':'')+'>'+['← 左へ（÷10）','もどす','右へ（×10）→'][d+1]+'</button>').join('')+'</div>'+
- '<p aria-live="polite">'+(pos?(q.unit?'移動後の数　'+now:'もとの数の '+f(10**pos)+' 倍'):'赤い小数点を矢印ボタンで動かそう。')+'</p>'
+ return '<div class=trackScroll><div class=decimalTrack>'+slots+'<i aria-label="小数点" style="left:'+((4+pos)*100/7)+'%;--from:'+((4+(q.prev??pos))*100/7)+'%"></i></div></div>'+
+ '<div class="row center moves">'+[-1,0,1].map(d=>{
+ let arrow='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="'+(d<0?'M31 13H3M14 2L3 13l11 11':'M3 13H31M20 2l11 11-11 11')+'" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+ return '<button onclick="slide('+d+')" '+(done||d&&!canMove(pos+d)?'disabled':'')+'>'+(d<0?arrow+'<span>左へ<br><b>÷10</b></span>':d>0?'<span>右へ<br><b>×10</b></span>'+arrow:'最初に戻す')+'</button>'
+ }).join('')+'</div>'+
+ '<p aria-live="polite">'+(explore()?q.a+' × '+f(10**pos)+' ＝ <b class=num>'+now+'</b>':pos?(q.unit?'移動後の数　'+now:'もとの数の '+f(10**pos)+' 倍'):'小数点を矢印ボタンで動かそう。')+'</p>'
 }
 function syncSlide(){
 
  q.auto=true;v=q.pos?String(f((q.unit?1:q.a)*10**q.pos)):''
  $('#msg').textContent='';refresh();q.prev=q.pos
 }
-function canMove(pos){return Math.abs(pos)<=3&&pos+String(Math.floor(q.a)).length<=4&&f(q.a*10**pos)==f(Math.round(q.a*10**(pos+limit))/10**limit)&&(!q.unit||pos>=-limit)}
+function canMove(pos){return pos>=-3&&pos<=3}
 function slide(d){if(done||d&&!canMove(q.pos+d))return;q.prev=q.pos;q.pos=d?Math.min(3,Math.max(-3,q.pos+d)):0;syncSlide()}
 function inlineTask(){
  return ['cmp','order'].includes(q.kind)||q.kind=='line'&&m==5||page==0&&m==2
@@ -513,19 +704,36 @@ let [,A,op,B]=formula.match(/^([\d.]+)\s*([+×÷*/−-])\s*([\d.]+)$/),a=+A,b=+B
 if('+-−'.includes(op)){answer=f(op=='+'?a+b:a-b);add('上の数',a.toFixed(p));add(op+' 下の数',b.toFixed(p));add('答え',answer.toFixed(p))}
 else if('×*'.includes(op)){answer=f(a*b);add('上の数',A);add('× 下の数',B);let s=B.replace('.','');if(s.length>1)[...s].reverse().forEach((x,j)=>add('部分積'+(j+1),+A.replace('.','')*x+'0'.repeat(j)));add('答え',answer.toFixed(Math.min(limit,dp(A)+dp(B))))}
 else{answer=f(a/b);let y=Math.round(b*10**dp(B)),x=f(a*10**dp(B));add('わる数',y);add('わられる数',x);let r=0;for(let digit of x.toFixed(Math.max(dp(String(x)),dp(String(answer)))).replace('.','')){r=r*10+Number(digit);let n=Math.floor(r/y);if(n||rows.length>2){add('かける',n*y);r%=y;add('ひく',r)}}add('商',answer)}
-return {kind:'sheet',rows,answer,text:formula,cols:Math.max(6,...rows.map(r=>r[1].length+1)),hint:'右端にそろえ、小数点も1マス使おう。＋と−は末尾の0も書こう。かけ算の部分積は位の分だけ0をつけよう。わり算はわる数を整数に直し、各段の積と残りを書こう。'}}
+return {kind:'sheet',rows,answer,text:formula,cols:Math.max(6,...rows.map(r=>r[1].length+1)),hint:'右端にそろえ、小数点はマスの境目に置こう。＋と−は末尾の0も書こう。かけ算の部分積は位の分だけ0をつけよう。わり算はわる数を整数に直し、各段の積と残りを書こう。'}}
 function custom(){
 let s=$('#formula').value.trim(),r=s.match(/^(\d{1,4}(?:\.\d{1,3})?)\s*([+×÷*/−-])\s*(\d{1,4}(?:\.\d{1,3})?)$/)
-if(!r||('−-'.includes(r[2])&&+r[1]<+r[3])||('/÷'.includes(r[2])&&(!+r[3]||Math.abs(f(+r[1]/+r[3])*+r[3]-r[1])>1e-10)))return alert('整数4桁、小数第'+limit+'位まで。答えが負にならず、割り切れる式を入れてね。')
-if(!fitsFormula(s))return alert('式と答えが小数第'+limit+'位までに収まる式を入れるか、全体設定を変更してね。')
+if(!r||('−-'.includes(r[2])&&+r[1]<+r[3])||('/÷'.includes(r[2])&&(!+r[3]||Math.abs(f(+r[1]/+r[3])*+r[3]-r[1])>1e-10)))return alert('整数4桁、小数第'+jp[limit]+'位まで。答えが負にならず、割り切れる式を入れてね。')
+if(!fitsFormula(s))return alert('式と答えが小数第'+jp[limit]+'位までに収まる式を入れるか、全体設定を変更してね。')
 customFormula=s;start(5)}
-function sheet(){return '<div class=sheet style="--cols:'+q.cols+'">'+[['メモ',''],...q.rows].map(([l,s],r)=>'<div style="'+(r==q.rows.length?'border-top:2px solid #234':'')+'"><label>'+l+'</label>'+seq(q.cols).map(c=>`<input class="cell" inputmode="none" maxlength="1" onfocus="focusCell=this" data-r="${r}" data-c="${c}" aria-label="${l} ${c+1}">`).join('')+'</div>').join('')+'</div>'}
+function sheet(){
+ q.dots??={}
+ return '<div class=sheet style="--cols:'+q.cols+'">'+[['メモ',''],...q.rows].map(([l,s],r)=>'<div class=paperRow style="'+(r==q.rows.length?'border-top:2px solid #234':'')+'"><label>'+l+'</label>'+seq(q.cols).map(c=>`<input class="cell" inputmode="none" maxlength="1" onfocus="focusCell=this" data-r="${r}" data-c="${c}" aria-label="${l} ${c+1}">`).join('')+(r?seq(q.cols-1).map(i=>`<button class="separator" data-line="${r}" data-after="${i}" aria-label="${l} 左から${i+1}マス目の右に小数点" aria-pressed="false" style="right:calc(var(--size) * ${q.cols-1-i})" onclick="placeDot(${r},${i})"></button>`).join(''):'')+'</div>').join('')+'</div>'
+}
+function placeDot(r,c){
+ if(done||!r||c<0||c>=q.cols-1)return
+ finishCell()
+ q.dots[r]=eraseMode||q.dots[r]===c?null:c
+ document.querySelectorAll('[data-line="'+r+'"]').forEach(el=>{el.setAttribute('aria-pressed',String(+el.dataset.after===q.dots[r]));el.classList.remove('dotError')})
+ $('#msg').textContent=''
+}
 function grade(){
-let msg=''
-q.rows.forEach(([l,s],j)=>{let cells=[...document.querySelectorAll('[data-r="'+(j+1)+'"]')],val=cells.map(c=>c.value||' ').join(''),target=s.padStart(q.cols)
-cells.forEach((c,r)=>c.classList.toggle('bad',val[r]!=target[r]))
-if(val!=target&&!msg)msg=l+'の'+(val.trim()==s?'位置':val.trim().replace('.','')==s.replace('.','')?'小数点の位置':+val==+s?'0の補い方':'数字')+'を確認しよう。'})
-return msg}
+ let msg=''
+ q.rows.forEach(([l,s],j)=>{
+ let cells=[...document.querySelectorAll('[data-r="'+(j+1)+'"]')],val=cells.map(c=>c.value||' ').join(''),target=s.replace('.','').padStart(q.cols)
+ let expected=s.includes('.')?q.cols-s.split('.')[1].length-1:null,actual=q.dots[j+1]??null
+ cells.forEach((c,r)=>c.classList.toggle('bad',val[r]!=target[r]))
+ document.querySelectorAll('[data-line="'+(j+1)+'"]').forEach(el=>el.classList.toggle('dotError',actual!==expected&&+el.dataset.after===actual))
+ if(msg)return
+ if(val!==target)msg=l+'の'+(val.trim()==target.trim()?'位置':val.trim()&&target.trim().startsWith(val.trim())&&/^0+$/.test(target.trim().slice(val.trim().length))?'0の補い方':'数字')+'を確認しよう。'
+ else if(actual!==expected)msg=l+'の小数点の位置を確認しよう。'
+ })
+ return msg
+}
 function answerMode(){
  if(inlineTask())return 'direct'
  if(page==4||q.kind=='sheet')return 'paper'
@@ -534,6 +742,9 @@ function answerMode(){
  return 'number'
 }
 function taskPrompt(){
+ if(page==0&&m==2)return 'ブロックで各位の大きさを、数直線で数の位置を確かめよう。'
+ if(page==0&&m==7)return '小数点を左右に動かして、同じ数字の位がどう変わるか見てみよう。'
+
  if(q.kind=='order')return '上から選んで並べよう。下の数をタップすると取り消せるよ。'
  if(q.kind=='cmp')return '2つの数の間に入る記号を選ぼう。'
  if(q.kind=='line'&&limit==1)return m==5?'答えの目盛りをタップしよう。':'緑の印が表す数を入力しよう。'
@@ -541,8 +752,8 @@ function taskPrompt(){
  if(q.kind=='blocks')return ['＋でブロックを積み、いまの数を目標に合わせよう。','それぞれの位のブロックを合わせるといくつ？','各位に数字を1つずつ入れよう。','緑の数字が表す大きさを式に入れよう。','ブロックを積んで、分けたりまとめたりしてみよう。'][m]
  if(q.kind=='multi')return ['','1個分の大きさに注目して、個数を入れよう。','もとの数がいくつ分あるか数えよう。','全部でいくつになるかな？','何倍かしたあとの数を入れよう。','もとの数を式に入れよう。'][q.t]
  if(q.kind=='shift')return q.unit?'目標の数まで小数点を動かそう。何倍かが下の式に入るよ。':'矢印で小数点を動かそう。動かした結果が答えになるよ。'
- if(q.kind=='sheet')return '右づめで書こう。小数点も1マス使うよ。'
- if(page==4)return q.rem?'整数の商とあまりを、別々の行に書こう。':'方眼は計算用だよ。答えは下のマスに書こう。'
+ if(q.kind=='sheet')return '右づめで書こう。小数点はマスの境目をタップしよう。'
+ if(page==4)return q.rem?'数字キーで「商」「あまり」「余った数」の順に入れよう。':'方眼で計算して、下の数字キーで答えを入れよう。'
  return q.exact?'末尾の不要な0を消した数を入れよう。':'式の答えを入れよう。'
 }
 function equation(){
@@ -564,28 +775,30 @@ function answerTools(){
  if(mode=='build')return m==4?'':row(B('積み直す','resetAnswer()','link'))
  let paper=mode=='paper',move=mode=='move'
  let keys=[1,2,3,4,5,6,7,8,9,0,'.','⌫'].map(x=>B(x,"enter('"+x+"')")).join('')
- let pad='<div class=numberPad>'+keys+'</div>'
+ let pad='<div class=numberPad>'+keys+(q.rem?B('あまり',"enter('あまり')",'remainder'):'')+'</div>'
  let pen=paper?'':'<details class=hand><summary>手書きで入力</summary><p>数字を1文字ずつ書こう。小数点はキーで入力。</p><canvas width=180 height=180></canvas></details>'
- let clear=B(paper?(page==4?'答えを消す':'マスを消す'):'入力を消す','resetAnswer()','link')
+ let clear=paper?'':B('入力を消す','resetAnswer()','link')
  return (paper?'':equation())+'<div class=entryTools>'+(move?'<details><summary>数字で答える</summary>':'')+pad+'<div class="row center">'+pen+clear+'</div>'+(move?'</details>':'')+'</div>'
 }
 function display(){
+ if(page==4){let input=$('#calcValue');if(input){input.value=v;input.scrollLeft=input.scrollWidth}return}
  let out=$('#resultValue')
  if(out)out.textContent=v
 }
-function refresh(){if(q.kind!='sheet'&&page!=4)$('#visual').innerHTML=visual();display()}
+function refresh(){
+ if(q.kind!='sheet'&&page!=4)$('#visual').innerHTML=visual()
+ if(q.kind=='shift'){
+ let view=$('.trackScroll')
+ if(view&&view.scrollWidth>view.clientWidth)view.scrollLeft=(4+q.pos)*view.scrollWidth/7-view.clientWidth/2
+ }
+ display()
+}
 function enter(x){
+if(page==0&&m==2)return
 finishCell()
 if(!done&&q.kind=='shift'&&q.auto){q.auto=false;q.pos=0;q.prev=0;refresh();if(x!='⌫')v=''}
-if(!done)$('#msg').innerHTML='';if(page==4&&!done){
- let boxes=[...document.querySelectorAll('.answerBox')]
- if(x=='あまり'){boxes[8]?.focus();return}
- let el=focusCell||boxes.find(b=>!b.value)||boxes.at(-1)
- if(x=='⌫'&&!el.value&&el.previousElementSibling?.matches('input'))el=el.previousElementSibling
- el.value=x=='⌫'?'':x;el.focus();if(x!='⌫')el.nextElementSibling?.focus();syncBoxes();return
-}
-if(done)return
-if(q.kind=='sheet'){let el=focusCell;if(!el){$('#msg').textContent='書きたいマスを先に選ぼう。';return}el.value=x=='⌫'?'':x;el.focus();if(x!='⌫')el.nextElementSibling?.focus();return}
+if(!done)$('#msg').innerHTML='';if(done)return
+if(q.kind=='sheet'){let el=focusCell;if(!el){$('#msg').textContent='書きたいマスを先に選ぼう。';return}if(x=='.'){placeDot(+el.dataset.r,+el.dataset.c-(el.value?0:1));return}el.value=x=='⌫'?'':x;el.focus();if(x!='⌫')el.nextElementSibling?.matches('.cell')&&el.nextElementSibling.focus();return}
 if(q.kind=='cmp'){$('#msg').innerHTML='';v=x;refresh();return}
 if(q.kind=='order'||q.kind=='line'&&m==5||answerMode()=='build'||page==0&&m==2)return
 if(x=='⌫')v=v.endsWith('あまり')?v.slice(0,-3):v.slice(0,-1)
@@ -594,44 +807,62 @@ else if(v.length<20&&!(x=='.'&&v.split('あまり').pop().includes('.')))v+=x
 display()}
 function check(){
 finishCell()
-if(done||page==0&&m==4){next();$('.exercise').scrollIntoView?.({block:'start'});return}
+if(explore()){next(0);return}
+if(done){next();$('.exercise').scrollIntoView?.({block:'start'});return}
 if(q.rem&&(!v.includes('あまり')||v.split('あまり').some(x=>!x))){$('#msg').textContent='商とあまりの両方を書こう。';return}
 if(!v&&q.kind=='shift'){$('#msg').textContent='小数点を動かすか、数字で答えよう。';return}
 if(!v&&q.kind=='cmp'){$('#msg').textContent='＜、＝、＞ のどれかを選ぼう。';return}
-if(page==0&&m==2&&!seq(limit+1).every(j=>q.slots[j]!=null)){$('#msg').textContent='空いたマスに数字を入れよう。';return}
 if(!v&&q.kind=='line'&&m==5&&!q.interval){$('#msg').textContent='答えの目盛りをタップしよう。';return}
 if(q.kind=='line'&&m==5&&q.interval){$('#msg').textContent='区間を選んでいるよ。答えの目盛りをタップしよう。';return}
 if(q.kind=='order'&&q.chosen.length<q.list.length){$('#msg').textContent='あと '+(q.list.length-q.chosen.length)+' 個選ぼう。';return}
 if(page==0&&m==0)v=''+f(q.counts.reduce((a,b,j)=>a+b*10**-j,0))
-if(page==0&&m==2)v=seq(limit+1).every(j=>q.slots[j]!=null)?q.slots[0]+'.'+q.slots.slice(1).join(''):''
 let msg=q.kind=='sheet'?grade():v===''?'答えを入れよう。':(typeof q.answer=='number'?Number(v)==q.answer:q.rem?v.split('あまり').length==2&&v.split('あまり').every((x,j)=>x!==''&&+x==+q.answer.split('あまり')[j]):v===q.answer)?'':'もう一度考えよう。'
-display();if(!q.tried&&(v||q.kind=='sheet')){attempt++;q.tried=true}
-if(!msg){if(q.kind=='line'&&m==4){q.windows=limit==1?[]:[q.base/10];if(q.thousandths%10)q.windows.push(Math.floor(q.thousandths/10)/100);q.interval=null}if(q.kind=='shift'){q.pos=q.e+q.d;}if(q.counts)q.chosen=[];done=true;$('.exercise').classList?.add('solved');$('#extra').textContent='';score++;historyLog.unshift([q.text,q.answer]);historyLog.length=Math.min(50,historyLog.length);$('#go').textContent='次の問題へ　→';refresh();$('#points').textContent=score;document.querySelectorAll('.cell,.answerBox').forEach(c=>c.readOnly=true)}
+display();if(page!=0&&!q.tried&&(v||q.kind=='sheet')){attempt++;q.tried=true}
+if(!msg){if(q.kind=='line'&&m!=5){q.windows=limit==1?[]:[q.base/10];if(q.thousandths%10)q.windows.push(Math.floor(q.thousandths/10)/100);q.interval=null}if(q.kind=='shift'){q.pos=q.e+q.d;}if(q.counts)q.chosen=[];done=true;$('.exercise').classList?.add('solved');$('#extra').textContent='';if(page!=0)score++;historyLog.unshift([q.text,q.answer]);historyLog.length=Math.min(50,historyLog.length);$('#go').textContent='次の問題へ　→';refresh();if(page!=0)$('#points').textContent=score;document.querySelectorAll('.cell').forEach(c=>c.readOnly=true)}
 try{localStorage.decimalLog=JSON.stringify([score,attempt,historyLog])}catch{}
 $('#msg').innerHTML=msg?msg+'<br>'+q.hint:'<b class=good>正解！'+(q.kind=='shift'?'　'+q.why:'')+'</b>'
 }
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',t==j));refresh()}
+function progressButton(){
+ return `<button class="score row" aria-haspopup="dialog" onclick="openProgress()"><span class=gold>★</span> 正解数 <b id=points>${score}</b> 問 <span class=resetLabel>リセット</span></button>`
+}
+function openProgress(){
+ finishCell()
+ $('#progressInfo').textContent='このブラウザの全メニューの正解数（'+score+'問）と学習の記録（'+historyLog.length+'件）を消します。出題設定は残ります。'
+ $('#progressDialog').showModal()
+}
+function clearProgress(){
+ try{localStorage.removeItem('decimalLog')}catch{
+  $('#progressInfo').textContent='保存された記録を消せませんでした。ブラウザの保存設定を確認してください。';return
+ }
+ score=0;attempt=0;historyLog=[];q.tried=false
+ if($('#points'))$('#points').textContent='0'
+ $('#logRows').textContent='まだ記録はありません。'
+ $('#progressDialog').close()
+}
+
 function next(inc=1){
 finishCell(true)
 clearTimeout(inkTimer);i+=inc;m=drawMode();q=make();v='';done=false;focusCell=null
 let mode=answerMode(),sheetMode=q.kind=='sheet'
 $('nav').innerHTML=titles.map((t,j)=>B('<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="'+icons[j]+'"/></svg>'+t,'start('+j+')',j==page?'active':'')).join('')
-$('main').innerHTML=`<div class=lessonBar><h1>${titles[page]}</h1>${levelMenu()}<div class="score row"><span class=gold>★</span> 正解数 <b id=points>${score}</b> 問</div>
-<section class=between><div class=row><small>問題の種類</small>${selectMode()}${page==5&&selectedMode==0?'<input id=formula aria-label="式" value="'+formula+'">'+B('方眼を作る','custom()','on'): ''}</div>
+$('main').innerHTML=`<div class=lessonBar><h1>${titles[page]}</h1>${levelMenu()}${page===0?'':progressButton()}
+<section class=between><div class=row>${[0,4].includes(page)?'':'<small>問題の種類</small>'}${selectMode()}${page==5&&selectedMode==0?'<input id=formula aria-label="式" value="'+formula+'">'+B('方眼を作る','custom()','on'): ''}</div>
 ${page==1&&selectedMode!=6?'<div class=row><small>基準の数</small>'+[0,.1,.01,.001].slice(0,limit+1).map(x=>B(x||'すべて','start(1,selectedMode,'+x+')',x==u?'on':'')).join('')+'</div>':''}</section></div>
-<div class="exercise ${mode} ${mode=='paper'?'writing':mode=='direct'?'inlineTask':''}"><div class="card question"><div class=between><span class=tag>第 ${i+1} 問${selectedMode==-1?'　・　'+modes[page][m]:''}</span>${B('↻　別の問題','next()','link')}</div>
+<div class="exercise ${mode} ${mode=='paper'?'writing':mode=='direct'?'inlineTask':''}"><div class="card question">${page===0?(explore()?'':'<div class=between><span class=tag>'+modes[0][m]+'</span>'+B('別の数で試す','next()','link')+'</div>'):`<div class=between><span class=tag>第 ${i+1} 問${selectedMode<0?'　・　'+modes[page][m]:''}</span>${B('↻　別の問題','next()','link')}</div>
+`}
 <h2>${q.kind=='cmp'?'2つの数を比べよう':!q.kind&&page==6?(q.exact?'短く書こう':'計算しよう'):q.text}</h2><div class=between><strong>${taskPrompt()}</strong>
 ${q.kind=='multi'?'<div class=tabs>'+['ブロック','数直線'].map((x,j)=>B(x,'setTab('+j+')',tab==j?'on':'')).join('')+'</div>':''}</div>
-${sheetMode||page==4?'<div class="between keytools"><small>1マスに1文字。小数点はマスの下のほうをタップ。</small><div class=row>'+B('消しゴム','toolMode()','tool" id="rub')+(page==4?B('方眼を消す',"$('#paper').width=$('#paper').width"):'')+'</div></div>':''}
+${sheetMode||page==4?'<div class="between keytools"><small>'+(sheetMode?'数字は1マスに1つ。小数点は境目の丸をタップ。':'計算用の方眼')+'</small>'+penTools()+'</div>':''}
 <div id=visual class=visual>${visual()}</div>
-${mode=='build'||mode=='direct'?'<div class=resetTools>'+answerTools()+'</div>':answerTools()}
+${explore()?'':mode=='build'||mode=='direct'?'<div class=resetTools>'+answerTools()+'</div>':answerTools()}
 <div class=feedback id=msg role=status></div>
-<button id=go class=primary onclick="check()">${m==4&&page==0?'最初から':'答え合わせ　✓'}</button>
-<div class="between helpRow">${B('💡　ヒント',"$('#extra').textContent=q.hint",'hint')}${page==0&&m==4?'':B('答えを見る',"$('#extra').textContent=(q.rows?q.rows.map(r=>r.join(' ')).join(' ／ '):q.why||q.answer)",'link')}</div><div id=extra></div></div></div>
-<details><summary>学習の記録</summary><p>正解した問題（最新50問）</p>${historyLog.map(([t,a])=>'<p>'+safeText(t)+'　'+safeText(a)+'</p>').join('')}</details>`
-if(sheetMode||page==4)direct();else if(mode=='number'||mode=='move')bindInk()
+<button id=go class=primary onclick="check()">${explore()?'最初から':'答え合わせ　✓'}</button>
+${explore()?'':`<div class="between helpRow">${B('💡　ヒント',"$('#extra').textContent=q.hint",'hint')}${page==0&&m==4?'':B('答えを見る',"$('#extra').textContent=(q.rows?q.rows.map(r=>r.join(' ')).join(' ／ '):q.why||q.answer)",'link')}</div>`}<div id=extra></div></div></div>
+<details><summary>学習の記録</summary>${B('学習状況をリセット','openProgress()','link')}<div id=logRows><p>正解した問題（最新50問）</p>${historyLog.map(([t,a])=>'<p>'+safeText(t)+'　'+safeText(a)+'</p>').join('')}</div></details>`
+if(explore())return;if(sheetMode||page==4)direct();else if(mode=='number'||mode=='move')bindInk()
 }
-function resetAnswer(){if(done)return;clearTimeout(inkTimer);if(['number','move'].includes(answerMode())){let pad=$('canvas');if(pad?.width){pad.width=pad.width;bindInk()}}$('#msg').innerHTML='';finishCell(true);focusCell=null;document.querySelectorAll('.cell,.answerBox').forEach(el=>{el.value='';el.classList.remove('bad')});v='';if(q.kind=='shift'){slide(0);return}if(q.kind=='blocks'){q.chosen=[];q.undo=[];q.slots=[];if(m!=1)q.counts.fill(0)}if(q.chosen)q.chosen=[];document.querySelectorAll('.cell').forEach(c=>c.value='');refresh()}
+function resetAnswer(){if(done)return;if(q.kind=='sheet'){q.dots={};document.querySelectorAll('.separator').forEach(el=>{el.setAttribute('aria-pressed','false');el.classList.remove('dotError')})}clearTimeout(inkTimer);if(['number','move'].includes(answerMode())){let pad=$('canvas');if(pad?.width){pad.width=pad.width;bindInk()}}$('#msg').innerHTML='';finishCell(true);focusCell=null;document.querySelectorAll('.cell').forEach(el=>{el.value='';el.classList.remove('bad')});v='';if(q.kind=='shift'){slide(0);return}if(q.kind=='blocks'){q.chosen=[];q.undo=[];q.slots=[];if(m!=1)q.counts.fill(0)}if(q.chosen)q.chosen=[];document.querySelectorAll('.cell').forEach(c=>c.value='');refresh()}
 let pendingCell=null,strokes=[],recognizeTimer,eraseMode=false
 function finishCell(cancel=false){
  clearTimeout(recognizeTimer)
@@ -640,28 +871,36 @@ function finishCell(cancel=false){
  overlay.remove();pendingCell=null
  if(!cancel&&strokes.length){
  let points=strokes.flat(),size=overlay.width
- let dot=points.every(([x,y])=>y>size*.63&&Math.hypot(x-points[0][0],y-points[0][1])<size*.14)
+ let dot=false
  if(dot||points.some(([x,y])=>Math.hypot(x-points[0][0],y-points[0][1])>size*.12)){
- el.value=dot?'.':String(rank(strokes)[0]);el.classList.remove('bad');syncBoxes()
+ el.value=dot?'.':String(rank(strokes)[0]);el.classList.remove('bad');
  }}
  strokes=[]
 }
-function syncBoxes(){
- if(page!=4)return
- v=[...document.querySelectorAll('.answerline')].map(line=>[...line.querySelectorAll('input')].map(el=>el.value).join('')).join('あまり')
- if(v==='あまり')v=''
- display()
-}
 function calcBoard(){
- return '<canvas id=paper aria-label="自由に書ける計算用紙"></canvas>'+(q.rem?['商','あまり']:['答え']).map(label=>'<div class=answerline><span>'+label+'</span>'+seq(8).map(j=>'<input class=answerBox inputmode=none maxlength=1 aria-label="'+label+(j+1)+'">').join('')+'</div>').join('')
+ return '<canvas id=paper aria-label="自由に書ける計算用紙"></canvas><div class="calcResult"><label for="calcValue">答え</label><input id="calcValue" type="text" inputmode="none" readonly autocomplete="off" aria-label="計算の答え"><button class="clearCalc" aria-label="答えを消す" title="答えを消す" onclick="resetAnswer()">×</button></div>'
 }
-function toolMode(){
- finishCell();eraseMode=!eraseMode;$('#rub').classList.toggle('on',eraseMode);$('#rub').textContent=eraseMode?'ペンに戻す':'消しゴム'
+function penTools(){
+ let icons=['M4 20l4-1L21 6l-4-4L4 15zM14 5l4 4','M3 14L14 3l7 7-11 11H7l-5-5zM7 10l7 7M10 21h12','M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7']
+ return '<div class="row penTools">'+['ペン','消しゴム','全部消す'].map((label,k)=>`<button ${k<2?'id="tool'+k+'" aria-pressed="'+(k===0)+'"':''} onclick="${k<2?'toolMode('+k+')':'clearWork()'}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>${label}</button>`).join('')+'</div>'
+}
+function toolMode(k){
+ finishCell();eraseMode=k===1
+ for(let j=0;j<2;j++)$('#tool'+j).setAttribute('aria-pressed',String(j===k))
+}
+function clearWork(){
+ if(done)return
+ resetAnswer()
+ let paper=$('#paper')
+ if(paper)paper.getContext('2d').clearRect(0,0,paper.width,paper.height)
+ toolMode(0)
 }
 function direct(){
  eraseMode=false
  let paper=$('#paper')
  if(paper){
+ const bottom=$('#go').getBoundingClientRect().bottom+window.scrollY
+ paper.style.height=Math.max(120,Math.min(620,paper.clientHeight+window.innerHeight-bottom-16))+'px'
  paper.width=paper.clientWidth*2;paper.height=paper.clientHeight*2
  let ctx=paper.getContext('2d'),active=null
  function draw(e,first){
@@ -671,18 +910,18 @@ function direct(){
  if(first){ctx.beginPath();ctx.moveTo(x+.01,y)}
  ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y)
  }
- paper.onpointerdown=e=>{finishCell();active=e.pointerId;paper.setPointerCapture(active);draw(e,true)}
+ paper.onpointerdown=e=>{if(done)return;finishCell();active=e.pointerId;paper.setPointerCapture(active);draw(e,true)}
  paper.onpointermove=e=>{if(active===e.pointerId)draw(e,false)}
  paper.onlostpointercapture=()=>active=null
  }
- for(let el of document.querySelectorAll('.cell,.answerBox')){
+ for(let el of document.querySelectorAll('.cell')){
  el.onfocus=()=>focusCell=el
  el.onpointerdown=e=>{
  if(done||!e.isPrimary)return
  e.preventDefault()
  if(pendingCell?.el!==el)finishCell()
  focusCell=el;el.focus({preventScroll:true})
- if(eraseMode){el.value='';el.classList.remove('bad');syncBoxes();return}
+ if(eraseMode){el.value='';el.classList.remove('bad');;return}
  clearTimeout(recognizeTimer)
  let r=el.getBoundingClientRect()
  if(!pendingCell){
@@ -711,11 +950,12 @@ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);clearTimeout(inkT
 canvas.onpointermove=e=>{if(drawing){paths.at(-1).push(point(e));paint(ctx,paths,x=>x,5)}}
 canvas.onpointerup=()=>{drawing=false;inkTimer=setTimeout(()=>{enter(''+rank(paths)[0]);paths=[];ctx.clearRect(0,0,180,180)},550)}}
 document.onkeydown=e=>{
+if($('#progressDialog').open)return
 if(e.target.matches?.('.cell')&&e.key.startsWith('Arrow')){let r=+e.target.dataset.r+(e.key=='ArrowDown')-(e.key=='ArrowUp'),c=+e.target.dataset.c+(e.key=='ArrowRight')-(e.key=='ArrowLeft');document.querySelector('[data-r="'+r+'"][data-c="'+c+'"]')?.focus();e.preventDefault();return}if(e.target.id=='formula'){if(e.key=='Enter')custom();return}
 if(e.ctrlKey||e.metaKey)return
 if(e.key=='Enter'&&e.target.tagName!='BUTTON'){e.preventDefault();check()}
 else if(/^[0-9.]$/.test(e.key)||e.key=='Backspace'){e.preventDefault();if(!['cmp','order'].includes(q.kind))enter(e.key=='Backspace'?'⌫':e.key)}
-else if(e.target.matches('.cell,.answerBox')&&e.key.length==1)e.preventDefault()}
+else if(e.target.matches('.cell')&&e.key.length==1)e.preventDefault()}
 // The quantized network runs entirely in the browser.
 let net,strokeTimer,path=[],drag=null
 function classify(pixels){
