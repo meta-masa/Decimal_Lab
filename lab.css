@@ -1,0 +1,78 @@
+#quick,#actions,.options,.bar,.ticks,.tape{display:flex;align-items:center;gap:8px}
+#quick{margin:10px 0 20px;flex-wrap:wrap;gap:5px}
+#quick button{padding:8px 7px;background:#233e5c;border:1px solid #50708b;color:white;font-size:14px;min-height:44px}
+#quick button:hover{background:#106b62}
+.fold{display:none}
+aside{overflow-y:auto}
+#actions{margin:0 0 10px;flex-wrap:wrap}
+#actions button{padding:6px 14px}
+#actions button:last-child{margin-left:auto}
+#studio{width:min(720px,96vw);max-width:96vw;max-height:94dvh;border:0;background:#fff;border-radius:22px;padding:24px;color:#182f49;box-shadow:0 16px 70px #10263f44;line-height:1.65}
+#studio::backdrop{background:#10263fa6}
+#studio button,#studio input{min-height:44px;font-size:16px;line-height:1.35;padding:10px 13px}
+#studio .on,#actions .on{background:#086c61;color:white;border-color:#086c61}
+.bar{justify-content:space-between;flex-wrap:wrap}
+#studioTitle{margin:0;font-size:21px}
+#studio h3{margin:18px 0 10px}
+#studio hr{border:0;border-top:1px solid #dce6f0;margin:20px 0}
+#studio .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+#studio .tiles button{text-align:left;min-height:62px;overflow-wrap:anywhere}
+.work,.hero{margin:18px 0;text-align:center}
+.work,.hero{background:#eff7f9;border-radius:16px;padding:15px}
+.hero{font:bold clamp(24px,6vw,44px) system-ui;color:#0b625c}
+.options{justify-content:center;flex-wrap:wrap}
+#reaction{color:#195d57}
+.metric{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;margin:10px 0}
+progress{accent-color:#048878;width:100%}
+#actions progress{width:100px}
+.band,.tape{height:22px;margin:10px auto;background:#dce7ed;border-radius:5px;overflow:hidden}
+.band div,.tape i{height:100%;background:#159b87;flex:1}
+.tape{gap:2px}
+.tape .cut{background:#becbde}
+#hundred{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:360px;touch-action:none;margin:12px auto}
+#studio #hundred button{padding:0;min-height:0;aspect-ratio:1;border-radius:3px}
+#hundred [aria-pressed=true]{background:#128577}
+#fraction{font-size:clamp(17px,4vw,26px);font-weight:800}
+.ticks{gap:1px}
+#studio .ticks button{padding:0;flex:1}
+#sharing{text-align:center}
+#sharing svg,#sharing small{display:block;margin:auto;max-width:100%}
+#sharing input{width:70%}
+#studio form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+@media(max-width:1100px){
+ aside:not(.expanded) nav,aside:not(.expanded) .portalLink{display:none}
+ aside header{display:inline-flex;vertical-align:middle}
+ #quick{display:inline-flex;vertical-align:middle;margin:0}
+ .fold{display:block}
+ aside.expanded nav{flex-wrap:wrap}
+ aside.expanded nav button{width:auto;flex:auto}
+}
+@media(max-width:760px){
+ body aside{padding:5px}
+ aside header svg{width:24px;height:32px}
+ aside header{font-size:16px;margin:0 4px}
+ #quick{gap:3px}
+ #quick button{font-size:13px;padding:6px}
+ #studio{padding:14px}
+ #studio .tiles button{padding:9px}
+ #actions button,.exercise #go,.conceptMenu button{min-height:44px}
+ .exercise #go{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:5;box-shadow:0 3px 12px #10263f25}
+ .exercise .question{overflow:visible}
+ .exercise{scroll-margin-top:8px}
+ .metric{font-size:13px;gap:4px}
+}
+.settings{display:none}
+.trackPlace{border-radius:9px}
+.piece.t-1,.pilehead.t-1{background:#e3ecf6;color:#234568}
+#msg{scroll-margin-bottom:80px}
+@media(max-width:760px){
+ .settings{display:block;min-height:44px;font-size:14px}
+ .lessonBar:not(.showSettings):has(.settings) :is(.level,section){display:none}
+ .lessonBar.showSettings .settings{background:#ddf9f1}
+ .exercise :is(input,button,canvas){scroll-margin-bottom:80px}
+}
+@media(max-width:540px){
+ #actions{gap:5px}
+ #actions button{font-size:14px;padding:6px 10px}
+ #actions progress{width:55px}
+}
